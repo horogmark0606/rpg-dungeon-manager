@@ -186,34 +186,54 @@ function renderCombat() {
   const enemy = getCurrentEnemy();
 
   combatPanel.classList.remove("hidden");
+
+  if (!enemy) {
+    combatPanel.innerHTML = `
+      <h2>Dungeon: ${dungeon.name}</h2>
+      <p>All enemies defeated! You have cleared the dungeon.</p>
+
+      <div id="combat-log">
+        ${combatState.logs.map((log) => `<p>${log}</p>`).join("")}
+      </div>
+    `;
+
+    return;
+  }
+
   combatPanel.innerHTML = `
     <h2>Dungeon: ${dungeon.name}</h2>
+
     <div class="combat-characters">
-    <article class="combat-character">
-    <p>Name: ${hero.name}</p>
-      <p>HP: ${hero.hp}</p>
+      <article class="combat-character">
+        <p>Name: ${hero.name}</p>
+        <p>HP: ${hero.hp}</p>
         <p>Attack: ${hero.attack}</p>
         <p>Defense: ${hero.defense}</p>
-    </article>
+      </article>
 
-<article class="combat-enemy">
-<p>Name: ${enemy.name}</p>
-  <p>HP: ${enemy.hp}</p>
-    <p>Attack: ${enemy.attack}</p>
-    <p>Defense: ${enemy.defense}</p>
-</article>
-</div>
-<button id="combat-attack-button" type="button"
->Attack</button>
-<div id="combat-log">
-  ${combatState.logs.map((log) => `<p>${log}</p>`).join("")}
-</div>
-`;
+      <article class="combat-enemy">
+        <p>Name: ${enemy.name}</p>
+        <p>HP: ${enemy.hp}</p>
+        <p>Attack: ${enemy.attack}</p>
+        <p>Defense: ${enemy.defense}</p>
+      </article>
+    </div>
+
+    <button id="combat-attack-button" type="button">
+      Attack
+    </button>
+
+    <div id="combat-log">
+      ${combatState.logs.map((log) => `<p>${log}</p>`).join("")}
+    </div>
+  `;
 
   const attackButton = document.querySelector("#combat-attack-button");
+
   attackButton.addEventListener("click", () => {
     handleAttack();
     renderCombat();
   });
 }
+
 loadCombatCharacters();
